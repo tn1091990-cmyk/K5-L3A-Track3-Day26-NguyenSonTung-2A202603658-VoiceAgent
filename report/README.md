@@ -9,7 +9,7 @@
 
 ## Video demo
 
-Chưa có video demo hoặc link Google Drive. Bài nộp chưa đáp ứng phần video 1–2 phút gồm câu trả lời đúng, câu ngoài phạm vi và một lần ngắt lời. Không điền link giả.
+https://drive.google.com/file/d/18AUnHfwNkpFdxCdhsaOeN13O5DOWb7X4/view?usp=sharing
 
 Trong video cần quay màn hình trình duyệt tại `http://localhost:7860/client` và thu cả tiếng micro lẫn tiếng bot. Trước khi quay, mở `run-local-llm.ps1` và chạy `voice-agent run`, sau đó bấm **Connect**. Một kịch bản ngắn:
 
