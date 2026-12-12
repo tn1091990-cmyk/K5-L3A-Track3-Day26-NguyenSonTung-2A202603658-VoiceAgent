@@ -14,11 +14,11 @@ Bài nâng cao trong [`docs/advanced/`](docs/advanced/README.md) là phần tu�
 
 ## CP1 — Cài đặt và chạy baseline (30 phút)
 
-- **Làm gì:** cài đặt theo [`README.md`](README.md) mục 1–2, điền API key vào `.env`, chạy agent
+- **Làm gì:** cài đặt theo [`README.md`](README.md) mục 1–2, chọn provider local trong `.env`, chạy agent
   và hỏi 5 câu.
 - **Sản phẩm:** agent trả lời được bằng giọng nói; ghi chú các vấn đề quan sát được.
 - **Cần hiểu:** một lượt hỏi đáp đi qua VAD → STT → LLM → tool → TTS thế nào.
-- **Tự kiểm tra:** `voice-agent check --online` báo key hợp lệ; `voice-agent run` rồi mở
+- **Tự kiểm tra:** `voice-agent check` báo các model local có mặt; `voice-agent run` rồi mở
   <http://localhost:7860/client> nghe được bot trả lời.
 
 ## CP2 — Chọn domain, viết knowledge base (60 phút)

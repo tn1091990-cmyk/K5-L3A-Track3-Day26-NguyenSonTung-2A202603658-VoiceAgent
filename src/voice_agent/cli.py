@@ -43,6 +43,9 @@ def cmd_check(args: argparse.Namespace) -> int:
     if args.online:
         failed = 0
         for provider in sorted(cfg.required_providers()):
+            if provider in {"llama_cpp", "sherpa_onnx"}:
+                print(f"✓ {provider}: local configuration checked")
+                continue
             ok, detail = ping_provider(cfg, provider)
             failed += not ok
             print(f"{'✓' if ok else '✗'} {provider}: {detail}")
@@ -126,7 +129,9 @@ def cmd_run(args: argparse.Namespace) -> int:
         return 1
     cmd = [sys.executable, "-m", "voice_agent.bot", "--host", args.host, "--port", str(args.port)]
     print(f"→ Mở trình duyệt: http://localhost:{args.port}/client  (Ctrl+C để dừng)")
-    return subprocess.call(cmd, env=os.environ.copy())
+    child_env = os.environ.copy()
+    child_env["PYTHONIOENCODING"] = "utf-8"
+    return subprocess.call(cmd, env=child_env)
 
 
 def has_video_link(text: str) -> bool:

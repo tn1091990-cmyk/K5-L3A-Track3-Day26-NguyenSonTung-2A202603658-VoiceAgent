@@ -7,9 +7,15 @@ Constructor của Pipecat không mở kết nối mạng, nên test được v�
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
-from .config import AgentConfig
+from .config import PROJECT_ROOT, AgentConfig
+
+
+def _local_model_path(value: str) -> Path:
+    path = Path(value)
+    return path if path.is_absolute() else PROJECT_ROOT / path
 
 
 def _language(code: str):
@@ -24,6 +30,10 @@ def _drop_empty(**kwargs: Any) -> dict[str, Any]:
 
 def build_stt(cfg: AgentConfig):
     model = cfg.model_for("stt")
+    if cfg.stt_provider == "sherpa_onnx":
+        from .local_speech import SherpaZipformerSTTService
+
+        return SherpaZipformerSTTService(_local_model_path(model))
     if cfg.stt_provider == "openai":
         from pipecat.services.openai.stt import OpenAISTTService
 
@@ -52,6 +62,14 @@ def build_llm(cfg: AgentConfig, system_instruction: str):
         temperature=cfg.llm_temperature,
         max_tokens=cfg.llm_max_tokens,
     )
+    if cfg.llm_provider == "llama_cpp":
+        from pipecat.services.openai.llm import OpenAILLMService
+
+        return OpenAILLMService(
+            api_key="local",
+            base_url=cfg.llm_base_url or "http://127.0.0.1:8080/v1",
+            settings=OpenAILLMService.Settings(**common),
+        )
     if cfg.llm_provider == "openai":
         from pipecat.services.openai.llm import OpenAILLMService
 
@@ -71,6 +89,10 @@ def build_llm(cfg: AgentConfig, system_instruction: str):
 
 def build_tts(cfg: AgentConfig):
     model = cfg.model_for("tts")
+    if cfg.tts_provider == "sherpa_onnx":
+        from .local_speech import SherpaPiperTTSService
+
+        return SherpaPiperTTSService(_local_model_path(model), cfg.tts_speed)
     if cfg.tts_provider == "openai":
         from pipecat.services.openai.tts import OpenAIRealtimeTTSService
 

@@ -1,25 +1,9 @@
-# Thông tin nhóm
+# Thông tin người thực hiện
 
-Chỉ điền file này nếu **làm nhóm (2–3 người)**. Làm cá nhân thì không cần điền.
+Bài làm cá nhân, lớp L3A.
 
-Tên nhóm:
-Lớp (L3A / L3B):
+| Họ tên | MSSV | Vai trò |
+| --- | --- | --- |
+| NguyenSonTung | 2A202603658 | Người thực hiện duy nhất |
 
-## Thành viên
-
-| STT | Họ tên | MSSV | Vai trò | Phần việc chính |
-| --- | --- | --- | --- | --- |
-| 1 | | | Trưởng nhóm | |
-| 2 | | | Thành viên | |
-| 3 | | | Thành viên | |
-
-## Phần cá nhân
-
-Mỗi thành viên tạo một mục riêng, đổi tiêu đề `HoVaTen-MSSV` thành họ tên không dấu và MSSV của
-mình, rồi tự viết.
-
-## HoVaTen-MSSV
-
-- Phần việc đã làm:
-- Commit / file chính:
-- Điều học được:
+Việc sử dụng AI được khai báo trong `report/README.md`.

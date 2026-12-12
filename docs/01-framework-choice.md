@@ -1,11 +1,11 @@
 # Vì sao chọn Pipecat
 
-Tiêu chí của lớp: học viên chạy được trong buổi học (≈ 15 phút), chỉ cần **một API key**,
-chỉnh tham số mà không sửa code, và vẫn đủ "thật" để học kiến trúc voice agent.
+Tiêu chí của bài làm này là chạy trên máy với model tiếng Việt, không cần API key sau khi cài đặt,
+chỉnh tham số qua `.env` và giữ được pipeline voice agent rõ ràng để đánh giá từng thành phần.
 
 | Lựa chọn | Chạy local nhanh | Số key tối thiểu | Tiếng Việt | Đổi provider | Ghi chú |
 | --- | --- | --- | --- | --- | --- |
-| **Pipecat** (chọn) | Có: `python bot.py` mở UI WebRTC sẵn tại `localhost:7860` | 1 (OpenAI cho cả STT/LLM/TTS) | Có (STT/TTS OpenAI, Deepgram…) | Hàng chục provider, đổi một dòng | Mã nguồn mở, release đều (1.18, 12/2026) |
+| **Pipecat** (chọn) | Có: `voice-agent run` mở UI WebRTC tại `localhost:7860/client` | 0 với Silero, Sherpa-ONNX và llama.cpp | Có với Zipformer và Piper tiếng Việt | Đổi qua `.env` | Pipeline tách được VAD, STT, LLM, TTS và tool |
 | LiveKit Agents | Cần LiveKit server/Cloud + token | 1 + tài khoản LiveKit | Có | Nhiều plugin | Mạnh cho production, setup lâu hơn |
 | FastRTC (Gradio) | Rất nhanh, STT/TTS local | 1 (chỉ LLM) | STT/TTS local mặc định chủ yếu tiếng Anh | Tự viết | Phiên bản 0.0.x, ít cập nhật |
 | OpenAI Realtime (speech-to-speech) | Nhanh | 1 | Có | Khoá vào một nhà cung cấp | Không thấy rõ từng bước STT/LLM/TTS — khó học và khó debug |

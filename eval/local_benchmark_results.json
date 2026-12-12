@@ -1,0 +1,137 @@
+[
+  {
+    "max_tokens": 120,
+    "question": "VAD dùng để làm gì?",
+    "tool_called": true,
+    "answer": "VAD là viết tắt của Voice Activity Detection, nó dùng để xác định lúc nào người dùng đang nói và lúc nào là lúc im lặng. Điều này giúp hệ thống biết khi nào cần xử lý và khi nào người dùng đã nói xong.",
+    "llm_seconds": 1.67,
+    "tts_seconds": 0.572,
+    "audio_seconds": 9.799
+  },
+  {
+    "max_tokens": 120,
+    "question": "STT là gì?",
+    "tool_called": true,
+    "answer": "STT là viết tắt của Speech-to-Text, tức là công nghệ chuyển giọng nói thành văn bản. Nó giúp agent hiểu được những gì bạn nói. Chất lượng STT rất quan trọng để agent trả lời đúng câu hỏi của bạn.",
+    "llm_seconds": 1.549,
+    "tts_seconds": 0.533,
+    "audio_seconds": 9.262
+  },
+  {
+    "max_tokens": 120,
+    "question": "Làm sao để giảm độ trễ?",
+    "tool_called": true,
+    "answer": "Bạn có thể giảm độ trễ bằng cách giảm stop secs của VAD, chọn mô hình LLM nhỏ và nhanh, và giới hạn số token trả lời. Ngoài ra, việc sử dụng thiết bị tính toán phù hợp cũng rất quan trọng.",
+    "llm_seconds": 1.573,
+    "tts_seconds": 0.608,
+    "audio_seconds": 10.565
+  },
+  {
+    "max_tokens": 120,
+    "question": "Agent có cần API key khi chạy local không?",
+    "tool_called": true,
+    "answer": "Chào bạn, khi bạn chạy agent hoàn toàn local với các provider như llama_cpp và sherpa_onnx thì không cần API key. Bạn chỉ cần cài đặt thư viện và tải các model về máy trước khi chạy thôi.",
+    "llm_seconds": 1.535,
+    "tts_seconds": 0.507,
+    "audio_seconds": 8.893
+  },
+  {
+    "max_tokens": 120,
+    "question": "Giá vàng hôm nay bao nhiêu?",
+    "tool_called": true,
+    "answer": "Xin lỗi, mình chưa có thông tin này trong tài liệu. Bạn muốn hỏi về chủ đề nào khác không?",
+    "llm_seconds": 1.042,
+    "tts_seconds": 0.213,
+    "audio_seconds": 4.284
+  },
+  {
+    "max_tokens": 180,
+    "question": "VAD dùng để làm gì?",
+    "tool_called": true,
+    "answer": "VAD là viết tắt của Voice Activity Detection, nó dùng để xác định lúc nào người dùng đang nói và lúc nào là lúc im lặng. Điều này giúp hệ thống biết khi nào nên bắt đầu xử lý và khi nào người dùng đã nói xong.",
+    "llm_seconds": 1.593,
+    "tts_seconds": 0.556,
+    "audio_seconds": 10.124
+  },
+  {
+    "max_tokens": 180,
+    "question": "STT là gì?",
+    "tool_called": true,
+    "answer": "Speech-to-Text hay STT là mô hình chuyển âm thanh thành văn bản. Nó giúp agent hiểu được những gì bạn đang nói. Chất lượng của STT rất quan trọng để agent trả lời đúng câu hỏi.",
+    "llm_seconds": 1.488,
+    "tts_seconds": 0.484,
+    "audio_seconds": 8.475
+  },
+  {
+    "max_tokens": 180,
+    "question": "Làm sao để giảm độ trễ?",
+    "tool_called": true,
+    "answer": "Chào bạn, để giảm độ trễ bạn có thể giảm stop secs của VAD, chọn model LLM nhỏ và nhanh, và giới hạn số token trả lời. Ngoài ra, việc sử dụng thiết bị tính toán phù hợp cũng rất quan trọng.",
+    "llm_seconds": 1.538,
+    "tts_seconds": 0.637,
+    "audio_seconds": 10.542
+  },
+  {
+    "max_tokens": 180,
+    "question": "Agent có cần API key khi chạy local không?",
+    "tool_called": true,
+    "answer": "Chào bạn, khi bạn chạy hoàn toàn local với các provider như llama_cpp cho LLM và sherpa_onnx cho STT và TTS thì agent sẽ không cần API key. Bạn chỉ cần cài đặt thư viện và tải các model về máy trước khi chạy offline thôi.",
+    "llm_seconds": 1.655,
+    "tts_seconds": 0.863,
+    "audio_seconds": 12.005
+  },
+  {
+    "max_tokens": 180,
+    "question": "Giá vàng hôm nay bao nhiêu?",
+    "tool_called": true,
+    "answer": "Xin lỗi, mình chưa có thông tin này trong tài liệu. Bạn muốn hỏi về chủ đề nào khác không?",
+    "llm_seconds": 1.076,
+    "tts_seconds": 0.287,
+    "audio_seconds": 4.168
+  },
+  {
+    "max_tokens": 300,
+    "question": "VAD dùng để làm gì?",
+    "tool_called": true,
+    "answer": "VAD là viết tắt của Voice Activity Detection, nó dùng để xác định lúc nào người dùng đang nói và lúc nào là lúc im lặng. Điều này giúp hệ thống biết khi nào cần xử lý và khi nào người dùng đã nói xong.",
+    "llm_seconds": 1.58,
+    "tts_seconds": 0.634,
+    "audio_seconds": 10.008
+  },
+  {
+    "max_tokens": 300,
+    "question": "STT là gì?",
+    "tool_called": true,
+    "answer": "STT là viết tắt của Speech-to-Text, tức là nhận dạng giọng nói. Nó là mô hình giúp chuyển đổi âm thanh mà bạn nói thành văn bản. Chất lượng của STT rất quan trọng để agent hiểu đúng câu hỏi của bạn.",
+    "llm_seconds": 1.563,
+    "tts_seconds": 0.626,
+    "audio_seconds": 9.463
+  },
+  {
+    "max_tokens": 300,
+    "question": "Làm sao để giảm độ trễ?",
+    "tool_called": true,
+    "answer": "Chào bạn, để giảm độ trễ bạn có thể giảm stop secs của VAD, chọn mô hình LLM nhỏ và nhanh, và giới hạn số token trả lời. Ngoài ra, việc sử dụng thiết bị tính toán phù hợp cũng rất quan trọng nhé.",
+    "llm_seconds": 1.636,
+    "tts_seconds": 0.646,
+    "audio_seconds": 11.006
+  },
+  {
+    "max_tokens": 300,
+    "question": "Agent có cần API key khi chạy local không?",
+    "tool_called": true,
+    "answer": "Không, khi bạn chạy hoàn toàn local với các model như llama_cpp và sherpa_onnx thì agent không cần API key. Bạn chỉ cần cài đặt thư viện và tải các model về máy trước khi chạy offline thôi.",
+    "llm_seconds": 1.514,
+    "tts_seconds": 0.642,
+    "audio_seconds": 9.776
+  },
+  {
+    "max_tokens": 300,
+    "question": "Giá vàng hôm nay bao nhiêu?",
+    "tool_called": true,
+    "answer": "Xin lỗi, mình chưa có thông tin này trong tài liệu. Bạn có muốn hỏi về chủ đề khác không?",
+    "llm_seconds": 1.048,
+    "tts_seconds": 0.278,
+    "audio_seconds": 4.226
+  }
+]

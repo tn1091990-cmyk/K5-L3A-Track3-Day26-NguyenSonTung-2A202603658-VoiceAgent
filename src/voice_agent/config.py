@@ -12,9 +12,9 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-LLM_PROVIDERS = ("openai", "anthropic")
-STT_PROVIDERS = ("openai", "deepgram")
-TTS_PROVIDERS = ("openai", "cartesia")
+LLM_PROVIDERS = ("openai", "anthropic", "llama_cpp")
+STT_PROVIDERS = ("openai", "deepgram", "sherpa_onnx")
+TTS_PROVIDERS = ("openai", "cartesia", "sherpa_onnx")
 
 # Provider -> biến môi trường chứa API key.
 API_KEY_ENV = {
@@ -27,10 +27,13 @@ API_KEY_ENV = {
 DEFAULT_MODELS = {
     ("llm", "openai"): "gpt-4.1-mini",
     ("llm", "anthropic"): "",  # để Pipecat chọn mặc định
+    ("llm", "llama_cpp"): "gemma-4-E4B-it-Q8_0.gguf",
     ("stt", "openai"): "gpt-4o-transcribe",
     ("stt", "deepgram"): "nova-3",
+    ("stt", "sherpa_onnx"): "src/Assets/sherpa-onnx-zipformer-vi-30M-2026-02-09",
     ("tts", "openai"): "gpt-realtime-2.1-mini",
     ("tts", "cartesia"): "",  # để Pipecat chọn mặc định
+    ("tts", "sherpa_onnx"): "src/Assets/vits-piper-vi_VN-vais1000-medium",
 }
 
 PLACEHOLDER_KEYS = {"", "sk-replace_me", "replace_me"}
@@ -105,6 +108,18 @@ class AgentConfig:
             errors.append(f"KNOWLEDGE_PATH không tồn tại: {self.knowledge_path}")
         if self.tts_provider == "cartesia" and not _looks_like_uuid(self.tts_voice):
             errors.append("TTS_VOICE với cartesia phải là voice id dạng UUID")
+        for kind, provider in (("stt", self.stt_provider), ("tts", self.tts_provider)):
+            if provider == "sherpa_onnx":
+                path = Path(self.model_for(kind))
+                path = path if path.is_absolute() else PROJECT_ROOT / path
+                needed = (
+                    ("encoder.onnx", "decoder.onnx", "joiner.onnx", "tokens.txt")
+                    if kind == "stt"
+                    else ("vi_VN-vais1000-medium.onnx", "tokens.txt", "espeak-ng-data")
+                )
+                for name in needed:
+                    if not (path / name).exists():
+                        errors.append(f"Missing local {kind.upper()} file: {path / name}")
 
         for provider in sorted(self.required_providers()):
             env_name = API_KEY_ENV.get(provider)
@@ -129,7 +144,7 @@ class AgentConfig:
             "interruptions": str(self.allow_interruptions),
             **{
                 API_KEY_ENV[p]: mask_secret(self.api_key(p))
-                for p in sorted(self.required_providers())
+                for p in sorted(self.required_providers()) if p in API_KEY_ENV
             },
         }
 

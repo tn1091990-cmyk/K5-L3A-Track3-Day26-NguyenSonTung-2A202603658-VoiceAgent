@@ -6,7 +6,7 @@ Mỗi lần chỉ đổi **một** tham số, hỏi lại cùng bộ câu, ghi k
 ## Độ trễ (latency)
 
 ```text
-latency ≈ chờ hết lượt (VAD_STOP_SECS + smart-turn) + STT + LLM (token đầu + tool call) + TTS (âm thanh đầu) + mạng
+latency ≈ chờ hết lượt VAD + STT + LLM (gọi tool và trả lời) + TTS + WebRTC local
 ```
 
 Hình dưới là **ví dụ minh hoạ** một lượt trả lời mất khoảng 1,6 giây (số của bạn sẽ khác — hãy đo):
@@ -47,10 +47,10 @@ quadrantChart
 | Tham số | Tác động | Gợi ý thử |
 | --- | --- | --- |
 | `VAD_STOP_SECS` | Im lặng bao lâu thì Pipecat bắt đầu kiểm tra "người dùng đã nói xong chưa" (mô hình smart-turn quyết định cuối cùng; nếu cho là chưa xong, bot chờ thêm). Nhỏ: nhanh, dễ cắt lời. Lớn: chậm, tự nhiên hơn khi ngập ngừng. Mặc định 0.2 là giá trị Pipecat khuyến nghị; giá trị khác gây cảnh báo `differs from the recommended default` trong log (không phải lỗi) | 0.2 / 0.6 / 1.0 |
-| `LLM_MODEL` | Model nhỏ ra token đầu nhanh hơn | `gpt-4.1-mini` vs `gpt-4.1` |
+| `LLM_MAX_TOKENS` | Giới hạn câu trả lời của Gemma; quá thấp có thể cắt ngang câu | 120 / 180 / 300 |
 | `LLM_MAX_TOKENS` | Câu trả lời dài → nói lâu, tốn tiền | 150 / 300 |
 | `KB_TOP_K` | Nhiều kết quả → prompt dài hơn, chậm hơn một chút | 1 / 3 |
-| `STT_PROVIDER=deepgram` | STT streaming, thường nhanh hơn | cần `DEEPGRAM_API_KEY` |
+| `STT_PROVIDER=sherpa_onnx` | Zipformer local nhận dạng tiếng Việt | không cần API key |
 
 Đọc số đo: log terminal in dòng có `TTFB` cho từng service (bật bởi `enable_metrics=True`).
 
@@ -69,9 +69,9 @@ Kiểm tra nhanh một câu: `voice-agent ask "câu hỏi"` → xem điểm củ
 
 | Tham số | Ghi chú |
 | --- | --- |
-| `TTS_VOICE` | OpenAI: `marin`, `cedar`, `alloy`, `coral`, `sage`… |
+| `TTS_VOICE` | Chỉ áp dụng cho provider hỗ trợ chọn giọng. Model Piper đang dùng có một giọng. |
 | `TTS_SPEED` | 0.25–1.5; tiếng Việt nghe dễ ở 0.9–1.1 |
-| `TTS_INSTRUCTIONS` | Mô tả cách đọc: "giọng miền Nam, vui vẻ", "chậm, rõ ràng cho người lớn tuổi" |
+| `TTS_INSTRUCTIONS` | Áp dụng cho provider hỗ trợ chỉ dẫn giọng, không áp dụng cho Piper local. |
 
 ## Ngắt lời (barge-in)
 
